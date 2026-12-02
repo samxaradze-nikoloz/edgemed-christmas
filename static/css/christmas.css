@@ -1,0 +1,287 @@
+/* ═══════════════════════════════════════════════════════════
+   christmas.css — seasonal theme for Edge Medical
+   Everything is scoped under body.xmas, so removing that class
+   from <body> switches the whole theme off. Your base colours
+   (--accent, --black, --white …) are NOT changed; red / green /
+   gold appear only as tiny decorative touches.
+   Load AFTER main.css.
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  --xmas-red: #c8102e;
+  --xmas-green: #1f8a4c;
+  --xmas-gold: #f5c542;
+}
+
+/* ─── TOPBAR GREETING ────────────────────── */
+.xmas-greeting { display: none; }
+.xmas .xmas-greeting {
+  display: inline;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--xmas-red);
+  white-space: nowrap;
+}
+.xmas .topbar-tagline {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xmas .topbar-right { flex-shrink: 0; margin-left: 12px; }
+
+/* ─── STRING OF LIGHTS UNDER THE NAVBAR ──── */
+.xmas .navbar::before,
+.xmas .navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 96px 6px, 96px 16px, 96px 16px;
+  background-position: 0 0, 0 0, 0 0;
+  animation: xmasTwinkle 1.8s ease-in-out infinite;
+}
+/* red + green bulbs */
+.xmas .navbar::before {
+  background-image:
+    linear-gradient(90deg, transparent 11px, #666 11px, #666 13px, transparent 13px,
+                           transparent 59px, #666 59px, #666 61px, transparent 61px),
+    radial-gradient(circle at 12px 9px, #c8102e 0 3.5px, rgba(200,16,46,.28) 4px, transparent 8px),
+    radial-gradient(circle at 60px 9px, #1f8a4c 0 3.5px, rgba(31,138,76,.28) 4px, transparent 8px);
+}
+/* gold + blue bulbs, twinkling out of phase */
+.xmas .navbar::after {
+  background-image:
+    linear-gradient(90deg, transparent 35px, #666 35px, #666 37px, transparent 37px,
+                           transparent 83px, #666 83px, #666 85px, transparent 85px),
+    radial-gradient(circle at 36px 9px, #f5c542 0 3.5px, rgba(245,197,66,.3) 4px, transparent 8px),
+    radial-gradient(circle at 84px 9px, #007bff 0 3.5px, rgba(0,123,255,.25) 4px, transparent 8px);
+  animation-delay: -0.9s;
+}
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* ─── SANTA HAT ON THE LOGO ──────────────── */
+.xmas .nav-logo { position: relative; }
+.xmas .nav-logo::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -8px;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 44C12 22 28 8 50 10c-5 7-6 18-3 32z' fill='%23c8102e'/%3E%3Crect x='4' y='38' width='48' height='13' rx='6.5' fill='%23fff' stroke='%23d5dbe3'/%3E%3Ccircle cx='52' cy='11' r='7' fill='%23fff' stroke='%23d5dbe3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ─── HERO: snow drift along the bottom ──── */
+.xmas:not(.xmas-dark) .hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 40px;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V6Q12.5 1 25 6T50 6T75 6T100 6V10z' fill='%23ffffff'/%3E%3C/svg%3E") 0 100% / 700px 30px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V6Q12.5 1 25 6T50 6T75 6T100 6V10z' fill='%23dbe8f7'/%3E%3C/svg%3E") 220px 100% / 520px 40px repeat-x;
+}
+.xmas .hero-scroll-hint { bottom: 56px; z-index: 4; }
+.xmas .hero-eyebrow::before { content: '✦ '; }
+.xmas .hero-eyebrow::after  { content: ' ✦'; }
+
+/* ─── SECTION HEADINGS ───────────────────── */
+.xmas .section-label::before { content: '❄ '; }
+.xmas .section-label::after  { content: ' ❄'; }
+
+/* string of tiny lights under each centred section title */
+.xmas .section-title::after,
+.xmas .section-header h1::after,
+.xmas .about-text h2::after,
+.xmas .related-title::after,
+.xmas .feature-section h2::after,
+.xmas .cta-section h2::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin: 14px 0 0;
+  background:
+    radial-gradient(circle at 9px 3px,  #c8102e 2.5px, transparent 3px),
+    radial-gradient(circle at 27px 3px, #1f8a4c 2.5px, transparent 3px),
+    radial-gradient(circle at 45px 3px, #f5c542 2.5px, transparent 3px),
+    radial-gradient(circle at 63px 3px, #007bff 2.5px, transparent 3px);
+}
+
+/* ─── CARDS ──────────────────────────────── */
+.xmas .product-card::before {
+  content: '❄';
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 18px;
+  color: var(--accent);
+  opacity: 0;
+  transform: rotate(-30deg) scale(0.8);
+  transition: opacity var(--transition), transform 0.4s ease;
+  pointer-events: none;
+}
+.xmas .product-card:hover::before { opacity: 0.75; transform: rotate(0) scale(1); }
+
+/* ─── CANDY-CANE EDGES (footer + CTA banners) ─ */
+.xmas .footer,
+.xmas .cta-banner,
+.xmas .product-cta { position: relative; }
+
+.xmas .footer::before,
+.xmas .cta-banner::before,
+.xmas .product-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    45deg,
+    #c8102e 0 10px,
+    #ffffff 10px 20px,
+    #1f8a4c 20px 30px,
+    #ffffff 30px 40px
+  );
+}
+
+/* ─── LOADER ─────────────────────────────── */
+.xmas .loader-logo::before { content: '🎄 '; }
+.xmas .loader-dot:nth-child(1) { background: var(--xmas-red); }
+.xmas .loader-dot:nth-child(2) { background: var(--xmas-green); }
+.xmas .loader-dot:nth-child(3) { background: var(--xmas-gold); }
+
+/* ─── SNOW CANVAS + TOGGLE ───────────────── */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 990;
+}
+.xmas-snow.off { display: none; }
+
+.xmas-snow-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 991;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--dropdown-shadow);
+  transition: transform var(--transition), opacity var(--transition);
+}
+.xmas-snow-toggle:hover { transform: scale(1.08); }
+.xmas-snow-toggle[aria-pressed="false"] { opacity: 0.55; }
+
+/* ─── CENTRED TITLES: centre the lights too ─ */
+.xmas .section-header .section-title::after,
+.xmas .section-header h1::after,
+.xmas .surgeries-section .section-title::after,
+.xmas .related-title::after,
+.xmas .cta-section h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── PRODUCT PAGES ──────────────────────── */
+.xmas .strip-item { position: relative; }
+.xmas .strip-item.active::after {
+  content: '❄';
+  position: absolute;
+  top: -6px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+.xmas .badge::before { content: '❄ '; }
+
+.xmas .feature-card,
+.xmas .related-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.xmas .feature-card:hover { transform: translateY(-3px); box-shadow: var(--dropdown-shadow); }
+.xmas .feature-card::before,
+.xmas .related-card::before {
+  content: '❄';
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 16px;
+  color: var(--accent);
+  opacity: 0;
+  transform: rotate(-30deg) scale(0.8);
+  transition: opacity var(--transition), transform 0.4s ease;
+  pointer-events: none;
+}
+.xmas .feature-card:hover::before,
+.xmas .related-card:hover::before { opacity: 0.7; transform: rotate(0) scale(1); }
+
+/* candy-cane ribbon on the info box */
+.xmas .related-info-box { position: relative; overflow: hidden; }
+.xmas .related-info-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(45deg, #c8102e 0 10px, #fff 10px 20px, #1f8a4c 20px 30px, #fff 30px 40px);
+}
+
+@media (max-width: 768px) {
+  .xmas .strip-item.active::after { right: 6px; }
+}
+
+/* ─── AWARDS / DIPLOMAS ──────────────────── */
+.xmas .diploma-grid img:hover {
+  box-shadow: 0 15px 35px rgba(0,170,255,0.25), 0 0 0 2px var(--xmas-gold);
+}
+
+/* ─── DARK PAGES (About / Culture / Awards) ─
+   Page keeps its own dark palette; Christmas pieces just blend in. */
+.xmas-dark .xmas-snow-toggle {
+  background: #0b0f1a;
+  border-color: rgba(0,170,255,0.25);
+  color: #4dc8ff;
+}
+.xmas-dark .xmas-greeting { color: #e0314f; }
+
+/* ─── REDUCED MOTION ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .xmas .navbar::before,
+  .xmas .navbar::after { animation: none !important; }
+}
